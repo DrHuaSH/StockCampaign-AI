@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  stock-campaign-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stock-campaign-ai
+    ports:
+      - "7860:7860"
+    volumes:
+      # 数据持久化
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./output:/app/output
+      - ./config:/app/config
+    environment:
+      # Python环境变量
+      - PYTHONUNBUFFERED=1
+      # Gradio配置
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - GRADIO_SERVER_PORT=7860
+      # 应用配置
+      - CONFIG_PATH=/app/config/config.yaml
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:7860')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - stock-ai-network
+
+networks:
+  stock-ai-network:
+    driver: bridge
+
+volumes:
+  data:
+  logs:
+  output:
+  config:

@@ -1,0 +1,65 @@
+# 股票战役周期AI分析系统 - 配置文件
+
+# 系统配置
+system:
+  version: "1.0.0"
+  debug: false
+  log_level: "INFO"
+
+# 任务分类器配置
+task_classifier:
+  threshold: 0.7  # 本地/桥接决策阈值
+  weights:
+    data_completeness: 0.25
+    historical_experience: 0.20
+    signal_consistency: 0.20
+    model_capability: 0.20
+    task_complexity: 0.15
+
+# HMM模型配置
+hmm:
+  n_states: 4  # 吸筹/拉升/派发/观望
+  n_iter: 200
+  covariance_type: "full"
+  min_campaign_duration: 20  # 最小战役持续天数
+
+# 数据缓存配置
+cache:
+  expire_days: 7  # 历史K线缓存过期时间（天）
+  max_memory_gb: 12  # 最大内存使用（GB）
+
+# 相似度匹配配置
+similarity:
+  top_k: 10  # 返回最相似的战役数量
+  min_similarity: 0.6  # 最小相似度阈值
+
+# Ollama配置
+ollama:
+  host: "localhost"
+  port: 11434
+  model: "qwen3:8b"
+  timeout: 30  # 超时时间（秒）
+
+# 数据库配置
+database:
+  sqlite_path: "./data/stock_campaign.db"
+  chromadb_path: "./data/chromadb"
+  parquet_path: "./data/parquet"
+
+# 日志配置
+logging:
+  file_path: "./logs/app.log"
+  max_days: 30  # 日志保留天数
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 性能配置
+performance:
+  max_workers: 4  # 并行处理线程数
+  batch_size: 20  # 批量分析最大股票数
+
+# 桥接系统配置
+bridge:
+  default_mode: "manual"  # manual 或 auto
+  api_call_limit:
+    daily_max_calls: 100
+    monthly_max_tokens: 1000000

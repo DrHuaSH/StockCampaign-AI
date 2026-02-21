@@ -1,0 +1,31 @@
+# Web Framework
+gradio>=4.0.0
+
+# Machine Learning & AI
+hmmlearn>=0.3.0
+scikit-learn>=1.3.0
+optuna>=3.0.0
+
+# Vector Database
+chromadb>=0.4.0
+
+# Data Processing
+pandas>=2.0.0
+numpy>=1.24.0
+pyarrow>=12.0.0
+
+# Data Sources
+yfinance>=0.2.0
+tushare>=1.2.0
+akshare>=1.10.0
+
+# Visualization
+plotly>=5.14.0
+
+# Configuration & Security
+pyyaml>=6.0
+cryptography>=41.0.0
+
+# Utilities
+python-dateutil>=2.8.0
+requests>=2.31.0

@@ -1,0 +1,118 @@
+{
+  "period": "2026年2月",
+  "start_date": "2026-02-01",
+  "end_date": "2026-03-01",
+  "statistics": {
+    "overall": {
+      "total": 21,
+      "correct": 14,
+      "accuracy": 66.66666666666666,
+      "avg_confidence": 0.75
+    },
+    "by_stage": {
+      "吸筹": {
+        "total": 7,
+        "correct": 7,
+        "accuracy": 100.0
+      },
+      "拉升": {
+        "total": 7,
+        "correct": 7,
+        "accuracy": 100.0
+      },
+      "派发": {
+        "total": 7,
+        "correct": 0,
+        "accuracy": 0.0
+      }
+    },
+    "by_confidence": {
+      "high": {
+        "total": 7,
+        "correct": 7,
+        "accuracy": 100.0
+      },
+      "medium": {
+        "total": 14,
+        "correct": 7,
+        "accuracy": 50.0
+      }
+    },
+    "by_sector": {
+      "白酒": {
+        "total": 7,
+        "correct": 0,
+        "accuracy": 0.0
+      },
+      "银行": {
+        "total": 14,
+        "correct": 14,
+        "accuracy": 100.0
+      }
+    }
+  },
+  "error_analysis": {
+    "total_errors": 7,
+    "error_rate": 0.3333333333333333,
+    "error_patterns": {
+      "派发 → 观望": 7
+    },
+    "top_error_cases": [
+      {
+        "stock_code": "600519",
+        "stock_name": "贵州茅台",
+        "predicted_stage": "派发",
+        "actual_stage": "观望",
+        "confidence": 0.68,
+        "return_20d": 0.20080922623178715
+      },
+      {
+        "stock_code": "600519",
+        "stock_name": "贵州茅台",
+        "predicted_stage": "派发",
+        "actual_stage": "观望",
+        "confidence": 0.68,
+        "return_20d": 0.24687240202613925
+      },
+      {
+        "stock_code": "600519",
+        "stock_name": "贵州茅台",
+        "predicted_stage": "派发",
+        "actual_stage": "观望",
+        "confidence": 0.68,
+        "return_20d": 0.11628874702460398
+      },
+      {
+        "stock_code": "600519",
+        "stock_name": "贵州茅台",
+        "predicted_stage": "派发",
+        "actual_stage": "观望",
+        "confidence": 0.68,
+        "return_20d": -0.053627780109983675
+      },
+      {
+        "stock_code": "600519",
+        "stock_name": "贵州茅台",
+        "predicted_stage": "派发",
+        "actual_stage": "观望",
+        "confidence": 0.68,
+        "return_20d": 0.06346166994860655
+      }
+    ]
+  },
+  "suggestions": [
+    "💡 整体准确率一般(60-70%),可以通过特征工程优化提升",
+    "⚠️ 派发阶段预测准确率过低(0.0%),建议重点优化该阶段的特征",
+    "💡 最常见的错误模式是'派发 → 观望',建议针对性优化"
+  ],
+  "warnings": [
+    {
+      "level": "warning",
+      "type": "stage_low_accuracy",
+      "message": "派发阶段准确率过低(0.0%)",
+      "recommendation": "建议优化派发阶段的特征或增加训练样本",
+      "triggered_at": "2026-02-21 12:18:07"
+    }
+  ],
+  "generated_at": "2026-02-21 12:18:07"
+}
